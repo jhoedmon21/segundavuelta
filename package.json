@@ -1,0 +1,16 @@
+{
+  "name": "arequipa-2026-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.js",
+    "build:css": "tailwindcss -i tailwind.input.css -o tailwind.compiled.css --content index.html",
+    "start": "node serve.js 5173"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  }
+}

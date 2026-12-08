@@ -1,0 +1,15 @@
+node_modules/
+src/
+*.png
+*.log
+.chrome-*/
+.vercel/
+.agents/
+.claude/
+build.js
+serve.js
+tailwind.input.css
+tailwind.compiled.css
+tailwind.config.js
+font.css
+_probe-sheet.html

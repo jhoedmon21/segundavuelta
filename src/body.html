@@ -1,0 +1,221 @@
+<body>
+<div class="app">
+
+  <!-- Barra de aplicación -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">ONPE</span>
+        <div class="brand-txt">
+          <p class="brand-title">Arequipa <span>· Segunda vuelta 2026</span></p>
+          <p class="brand-sub">Resultados por provincia y distrito</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <p class="cut" title="99,17 % de actas contabilizadas (4 159 de 4 194) · ONPE 05:12 h, 7 dic 2026">
+          <span class="live" aria-hidden="true"></span>
+          <span class="cut-long">ONPE 05:12 h · 99,17 % de actas</span>
+          <span class="cut-short">99,17 % · 05:12 h</span>
+        </p>
+        <button type="button" class="btn" id="open-method">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          Metodología
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Segmentador global -->
+  <div class="filterbar">
+    <div class="wrap filterbar-inner">
+      <div class="slicer">
+        <label for="slicer-prov">Provincia</label>
+        <select id="slicer-prov">
+          <option value="all">Todas</option>
+        </select>
+        <button type="button" class="clear-btn" id="slicer-clear" disabled>Limpiar</button>
+      </div>
+      <p class="scope-note" id="scope-note">Región Arequipa · 8 provincias · 109 distritos</p>
+    </div>
+  </div>
+
+  <main class="board wrap">
+
+    <!-- Indicadores -->
+    <ul class="kpis" aria-label="Indicadores del ámbito seleccionado">
+      <li id="kpi-0">
+        <p class="k-label">Votos válidos</p>
+        <p class="k-value">–</p>
+        <p class="k-note"></p>
+      </li>
+      <li id="kpi-1">
+        <p class="k-label">Distritos ganados</p>
+        <p class="k-value">–</p>
+        <p class="k-note"></p>
+      </li>
+      <li id="kpi-2">
+        <p class="k-label">Provincias ganadas</p>
+        <p class="k-value">–</p>
+        <p class="k-note"></p>
+      </li>
+      <li id="kpi-3">
+        <p class="k-label">Actas contabilizadas</p>
+        <p class="k-value">–</p>
+        <p class="k-note"></p>
+      </li>
+    </ul>
+
+    <!-- Maqueta central -->
+    <section class="panel panel-map" aria-labelledby="t-map">
+      <div class="phead">
+        <div class="phead-txt">
+          <h2 id="t-map">Mapa del apoyo</h2>
+          <p class="pnote" id="map-note">Altura y color según el % de Zegarra</p>
+        </div>
+        <div class="ptools">
+          <div class="seg" id="metric-seg" role="group" aria-label="Métrica del mapa">
+            <button type="button" data-metric="pct" aria-pressed="true">% Zegarra</button>
+            <button type="button" data-metric="margin" aria-pressed="false">Ventaja</button>
+            <button type="button" data-metric="votes" aria-pressed="false">Votos</button>
+          </div>
+          <div class="seg seg-view" id="view-seg" role="group" aria-label="Vista del mapa">
+            <button type="button" data-view="3d" aria-pressed="true">3D</button>
+            <button type="button" data-view="2d" aria-pressed="false">2D</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-plate" id="map-plate">
+        <svg id="aqp-map" viewBox="0 0 820 539" role="img" aria-label="Mapa de las ocho provincias de Arequipa coloreadas según la métrica activa">
+          <g id="map-paths"></g>
+          <g id="map-labels"></g>
+        </svg>
+        <div class="map3d" id="map3d">
+          <div class="map3d-tip" id="map3d-tip" hidden></div>
+        </div>
+        <button type="button" class="map-chip" id="map-chip" hidden></button>
+        <p class="map-hint" id="map-hint">Arrastra para girar · rueda para acercar · doble clic reinicia</p>
+      </div>
+
+      <div class="map-foot">
+        <div class="legend-block">
+          <p class="legend-label" id="scale-label">Zegarra sobre votos válidos</p>
+          <div class="scale" id="map-scale" aria-hidden="true"></div>
+          <div class="scale-ends"><span id="scale-min"></span><span id="scale-mid"></span><span id="scale-max"></span></div>
+        </div>
+        <p class="map-credit">Clic en una provincia para filtrar el tablero · Límites: GADM 4.1</p>
+      </div>
+    </section>
+
+    <!-- Resultado / ficha contextual -->
+    <section class="panel panel-result" aria-labelledby="t-result">
+      <div class="phead">
+        <div class="phead-txt">
+          <h2 id="t-result">Resultado regional</h2>
+          <p class="pnote" id="result-note">Votos válidos al corte de las 05:12 h</p>
+        </div>
+        <button type="button" class="clear-btn" id="result-back" hidden>← Región</button>
+      </div>
+      <div class="result-body" id="result-body" aria-live="polite"></div>
+    </section>
+
+    <!-- Ranking de provincias -->
+    <section class="panel panel-rank" aria-labelledby="t-rank">
+      <div class="phead">
+        <div class="phead-txt">
+          <h2 id="t-rank">Provincias</h2>
+          <p class="pnote" id="rank-note">Apoyo por provincia</p>
+        </div>
+        <button type="button" class="btn btn-xs" id="csv-prov">CSV</button>
+      </div>
+      <div class="rank-scroll">
+        <ol class="rank" id="prov-chart"></ol>
+      </div>
+    </section>
+
+    <!-- Tabla de distritos -->
+    <section class="panel panel-table" aria-labelledby="t-table">
+      <div class="phead">
+        <div class="phead-txt">
+          <h2 id="t-table">Distritos</h2>
+          <p class="pnote" id="dcount"></p>
+        </div>
+        <button type="button" class="btn btn-xs" id="csv-dist">CSV</button>
+      </div>
+
+      <div class="filters">
+        <div class="field grow">
+          <label for="dsearch">Buscar</label>
+          <input id="dsearch" class="search" type="search" placeholder="Nombre del distrito…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dfilter">Resultado</label>
+          <select id="dfilter">
+            <option value="all">Todos</option>
+            <option value="zeg-60">Zegarra +60 %</option>
+            <option value="close">Diferencia &lt;10 pts</option>
+            <option value="hui">Ganados por Huisa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dsort">Ordenar</label>
+          <select id="dsort">
+            <option value="margin">Mayor ventaja</option>
+            <option value="votes">Votos válidos</option>
+            <option value="name">Nombre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="t-dist" aria-describedby="t-table">
+          <thead>
+            <tr>
+              <th scope="col">Distrito</th>
+              <th scope="col">Zegarra</th>
+              <th scope="col">Huisa</th>
+              <th scope="col">Ventaja</th>
+              <th scope="col">Actas</th>
+            </tr>
+          </thead>
+          <tbody id="drows"></tbody>
+          <tfoot id="dfoot"></tfoot>
+        </table>
+      </div>
+      <p class="empty" id="dempty" hidden>No hay distritos con esos filtros.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Ficha técnica -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow">Ficha técnica</p>
+        <h2 id="d-title">Metodología y límites</h2>
+      </div>
+      <button type="button" class="icon-btn" id="close-method" aria-label="Cerrar la ficha técnica">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body">
+      <dl class="meta-list">
+        <div><dt>Fuente</dt><dd>ONPE, vía Pancarta</dd></div>
+        <div><dt>Corte provincial</dt><dd>05:12 h · 99,17 %</dd></div>
+        <div><dt>Corte distrital</dt><dd>09:22 h · 99,88 %</dd></div>
+        <div><dt>Alcance</dt><dd>8 provincias · 109 distritos</dd></div>
+      </dl>
+      <ul class="notes">
+        <li><strong>Cifras por provincia:</strong> Pancarta.pe, nota «Alfredo Zegarra gana elecciones en Arequipa», con datos de la ONPE al corte de las 05:12 h del 7/12/2026 (99,17 % de actas, 4 159 de 4 194). <a href="https://www.pancarta.pe/noticias-arequipa/flash-electoral-alfredo-zegarra-arrasa-boca-de-urna-arequipa-2026/">Ver fuente</a>.</li>
+        <li><strong>Cifras por distrito:</strong> tablero interactivo de Pancarta con datos de la ONPE al corte de las 09:22 h (99,88 % de actas, 4 189 de 4 194). Es un corte posterior al provincial, así que ambas tablas no suman exactamente lo mismo.</li>
+        <li><strong>Coherencia:</strong> los totales regionales coinciden con la suma de las ocho provincias (556 487 y 268 668 votos válidos).</li>
+        <li><strong>Distritos pequeños:</strong> los porcentajes se calculan sobre votos válidos de cada distrito. Con menos de 150 votos el porcentaje es volátil: pocos votos mueven varios puntos.</li>
+        <li><strong>Límites:</strong> son recuentos intermedios, no proyecciones; el resultado final lo proclama el Jurado Electoral Especial. El portal de la ONPE bloquea la descarga automatizada, así que las cifras provienen de las fuentes citadas.</li>
+      </ul>
+      <p class="drawer-foot">Datos públicos de la ONPE al 7 de diciembre de 2026. Este tablero no es una proyección ni un resultado oficial proclamado.</p>
+    </div>
+  </aside>
+</div>
