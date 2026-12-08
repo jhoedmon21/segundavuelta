@@ -7,7 +7,9 @@ Tablero interactivo de la **segunda vuelta regional de Arequipa 2026** (ONPE), c
 - 109 distritos con búsqueda, filtros, orden y exportación CSV.
 - Una sola hoja en escritorio, sin scroll de página; se apila en tableta y móvil.
 - Paleta: rojo de Fuerza Arequipeña (`#E61919`) para Zegarra y azul acero para Huisa; ambos partidos declaran rojo y blanco, así que el azul mantiene legible el duelo.
-- Tipografía: Newsreader (SIL OFL) para titulares y cifras de resultado; Inter para interfaz y datos. Las dos se incrustan en el HTML, sin fuentes externas.
+- Dirección visual: tema **Almanac** del sistema [Hallmark](https://github.com/Nutlope/hallmark), adaptado a una hoja de registro: papel frío, reglas de un píxel, esquinas rectas, cero sombras y una sola marca roja. El mapa es la pieza central y las tablas mandan en la mitad inferior.
+- El CSS compilado conserva el sello de Hallmark en su primera línea; `build.js` lo mantiene al frente del CSS embebido.
+- Tipografía: Hanken Grotesk (SIL OFL) para interfaz y titulares, IBM Plex Mono (SIL OFL) para cifras y Newsreader (SIL OFL) para la prosa editorial. Las tres se incrustan en el HTML, sin fuentes externas.
 
 ## Datos
 
@@ -26,13 +28,13 @@ node build.js          # ensambla src/ y compila Tailwind en index.html
 node serve.js 5173     # http://localhost:5173/index.html
 ```
 
-`index.html` es un archivo autocontenido (CSS y fuente Inter embebidos) que carga `three.module.min.js` desde el mismo directorio.
+`index.html` es un archivo autocontenido (CSS y las tres fuentes embebidas) que carga `three.module.min.js` desde el mismo directorio.
 
 ### Estructura
 
 - `src/head.html`, `src/body.html`, `src/app.js`, `src/data.js`: fuentes del tablero.
 - `tailwind.input.css`: sistema visual; se compila dentro de `index.html`.
-- `font.css`: fuentes Inter y Newsreader embebidas (Newsreader en un subconjunto para titulares).
+- `font.css`: fuentes Hanken Grotesk, IBM Plex Mono y Newsreader embebidas en subconjuntos latinos.
 - `build.js`: ensambla las fuentes y compila/incrusta el CSS.
 - `three.module.min.js`: copia local de Three.js 0.169.
 

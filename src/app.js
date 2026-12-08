@@ -1,4 +1,4 @@
-/* Tablero Arequipa 2026 — una sola hoja con filtrado cruzado.
+/* Tablero Arequipa 2026: una sola hoja con filtrado cruzado.
    Datos en src/data.js (DATA, DIST_RAW, MAP_PATHS).
    El mapa 3D se carga aparte desde ./three.module.min.js. */
 (() => {
@@ -172,7 +172,7 @@
     scale: $('#map-scale'), scaleLabel: $('#scale-label'),
     scaleMin: $('#scale-min'), scaleMid: $('#scale-mid'), scaleMax: $('#scale-max'),
     resultTitle: $('#t-result'), resultNote: $('#result-note'), resultBody: $('#result-body'), resultBack: $('#result-back'),
-    rank: $('#prov-chart'), rankNote: $('#rank-note'),
+    rank: $('#prov-chart'), rankNote: $('#rank-note'), rankVal: $('#rank-val-label'),
 
     dcount: $('#dcount'), dsearch: $('#dsearch'), dfilter: $('#dfilter'), dsort: $('#dsort'),
     drows: $('#drows'), dfoot: $('#dfoot'), dempty: $('#dempty'),
@@ -205,7 +205,7 @@
       setKpi(1, 'Distritos ganados', `${wonDistricts} / ${districts.length}`, `Huisa ganó ${districts.length - wonDistricts}`);
       setKpi(2, 'Provincias ganadas', `${wonProvinces} / ${rows.length}`,
         wonProvinces === rows.length ? 'Zegarra ganó en todas' : `Huisa ganó ${rows.length - wonProvinces}`);
-      setKpi(3, 'Actas contabilizadas', '99,17 %', '4 159 de 4 194 · 05:12 h');
+      setKpi(3, 'Actas contabilizadas', '99,17 %', '4 159 de 4 194, 05:12 h');
       return;
     }
     const a = agg.get(sel.name);
@@ -218,10 +218,10 @@
   function renderScope() {
     const sel = selectedRow();
     if (!sel) {
-      el.scope.innerHTML = `<b>Región Arequipa</b> · ${rows.length} provincias · ${districts.length} distritos`;
+      el.scope.innerHTML = `<b>Región Arequipa</b>. ${rows.length} provincias, ${districts.length} distritos`;
     } else {
       const a = agg.get(sel.name);
-      el.scope.innerHTML = `<b>${sel.name}</b> · ${a.list.length} distritos · ${num(sel.total)} votos válidos`;
+      el.scope.innerHTML = `<b>${sel.name}</b>. ${a.list.length} distritos, ${num(sel.total)} votos válidos`;
     }
     el.clear.disabled = !sel;
     el.resultBack.hidden = !sel;
@@ -231,7 +231,7 @@
   function renderResult() {
     const sel = selectedRow();
     if (!sel) {
-      el.resultTitle.textContent = 'Resultado regional';
+      el.resultTitle.innerHTML = '<span class="sec">01</span>Resultado regional';
       el.resultNote.textContent = 'Votos válidos al corte de las 05:12 h';
       const side = (value, initial, name, party, cls, votes) => `
         <div class="duel-side ${cls === 'hui' ? 'duel-side--hui' : ''}">
@@ -249,7 +249,7 @@
         .sort((a, b) => b.zegVotes - a.zegVotes)
         .map((r, i, all) => ({ name: r.name, share: (r.zegVotes / region.zeg) * 100, i, n: all.length }));
       const originBar = origin.map((o) =>
-        `<span style="width:${o.share}%;background:${ramp(o.i, [0, o.n - 1], '#A11414', '#F5CEC9')}" title="${o.name}: ${pct(o.share)}"></span>`
+        `<span style="width:${o.share}%;--o:${(o.i / Math.max(1, o.n - 1)).toFixed(2)}" title="${o.name}: ${pct(o.share)}"></span>`
       ).join('');
       el.resultBody.innerHTML = `
         <div class="duel">
@@ -265,31 +265,29 @@
           <span class="z" style="flex-basis:${region.zegPct}%">Zegarra ${dec(region.zegPct, 2)} %</span>
           <span class="h" style="flex-basis:${region.huiPct}%">Huisa ${dec(region.huiPct, 2)} %</span>
         </div>
-        <p class="verdict">Zegarra ganó la región con <strong>${pct(region.zegPct)}</strong> y
-        <strong>${num(region.margin)}</strong> votos de ventaja sobre Huisa (${pct(region.huiPct)}).</p>
         <div class="origin">
           <div class="origin-head">
             <span class="mini-label">Origen del voto de Zegarra</span>
             <span class="mini-note">${num(region.zeg)} votos</span>
           </div>
           <div class="origin-bar" role="img" aria-label="Reparto del voto de Zegarra por provincia: ${origin.map((o) => `${o.name} ${pct(o.share)}`).join(', ')}">${originBar}</div>
-          <p class="origin-foot"><b>${origin[0].name}</b> aporta el <b>${pct(origin[0].share)}</b> del voto de Zegarra; las otras ${origin.length - 1} provincias, el <b>${pct(100 - origin[0].share)}</b>.</p>
+          <p class="origin-foot"><b>${origin[0].name}</b> aporta el <b>${pct(origin[0].share)}</b> del voto de Zegarra; el resto de provincias, el <b>${pct(100 - origin[0].share)}</b>.</p>
         </div>
         <div class="conc-line">
           <span class="mini-label">Concentración del voto</span>
-          <p>Los 5 distritos mayores reúnen <b>${pct(top5Share)}</b> de los votos válidos; sin ellos Zegarra quedaría en
-          <b>${pct(restPct)}</b>. El electorado equivale a <b>${dec(effectiveDistricts, 1)}</b> distritos del mismo tamaño.</p>
+          <p>Los 5 distritos mayores reúnen <b>${pct(top5Share)}</b> del voto; sin ellos Zegarra cae a
+          <b>${pct(restPct)}</b>. Equivale a <b>${dec(effectiveDistricts, 1)}</b> distritos del mismo tamaño.</p>
         </div>
         <div class="result-facts">
           <p><span class="fact-k">Mejor provincia</span><span class="fact-v"><b>${bestProv.name}</b> ${pct(bestProv.zegPct)}</span></p>
           <p><span class="fact-k">Más ajustada</span><span class="fact-v"><b>${tightProv.name}</b> ${pct(tightProv.zegPct)}</span></p>
-          ${biggestHuisa ? `<p><span class="fact-k">Huisa · mayor distrito</span><span class="fact-v"><b>${biggestHuisa.name}</b> ${num(biggestHuisa.total)}</span></p>` : ''}
+          ${biggestHuisa ? `<p><span class="fact-k">Huisa en el distrito mayor</span><span class="fact-v"><b>${biggestHuisa.name}</b> ${num(biggestHuisa.total)}</span></p>` : ''}
         </div>`;
       return;
     }
 
-    el.resultTitle.textContent = sel.name;
-    el.resultNote.textContent = `${sel.name} · corte provincial 05:12 h`;
+    el.resultTitle.innerHTML = `<span class="sec">01</span>${sel.name}`;
+    el.resultNote.textContent = `${sel.name}: corte provincial 05:12 h`;
     const a = agg.get(sel.name);
     const list = a.list;
     const top = list.reduce((x, d) => (d.zegPct > x.zegPct ? d : x), list[0]);
@@ -299,15 +297,18 @@
       ? `Zegarra se impuso con <strong>${pct(sel.zegPct)}</strong>; Huisa alcanzó ${pct(sel.huiPct)}.`
       : `Huisa ganó con <strong>${pct(sel.huiPct)}</strong>; Zegarra alcanzó ${pct(sel.zegPct)}.`;
 
+    const winnerPct = sel.winner === 'Huisa' ? sel.huiPct : sel.zegPct;
+    const winnerVotes = sel.winner === 'Huisa' ? sel.huiVotes : sel.zegVotes;
     el.resultBody.innerHTML = `
       <div class="prov-top">
         <div>
-          <p class="hero ${sel.winner === 'Huisa' ? 'hero--hui' : ''}">${pct(sel.zegPct)}</p>
-          <p class="votes">${num(sel.total)} votos válidos</p>
+          <p class="prov-winner">Ganó <b>${sel.winner}</b> <span>${sel.winner === 'Huisa' ? 'Ahora Nación' : 'Fuerza Arequipeña'}</span></p>
+          <p class="hero ${sel.winner === 'Huisa' ? 'hero--hui' : ''}">${pct(winnerPct)}</p>
+          <p class="votes">${num(winnerVotes)} votos de ${num(sel.total)} válidos</p>
         </div>
         <div class="prov-side">
-          <span class="prov-delta ${delta < 0 ? 'down' : ''}">${signed(delta, 1)} pts vs región</span>
-          <span class="votes">Ventaja ${num(Math.abs(sel.margin))} votos</span>
+          <span class="prov-delta ${delta < 0 ? 'down' : ''}">${signed(delta, 1)} pts Zegarra vs región</span>
+          <span class="votes">Diferencia ${num(Math.abs(sel.margin))} votos</span>
         </div>
       </div>
       <div class="split split-thin">
@@ -322,8 +323,8 @@
         <div class="kv"><dt>Voto a Huisa</dt><dd>${pct(sel.huiPct)}</dd></div>
       </dl>
       <div class="prov-dist">
-        <p class="sublabel">Distritos · corte 09:22 h</p>
-        <p>Más zegarrista <b>${top.name}</b> (${pct(top.zegPct)}) · menos <b>${low.name}</b> (${pct(low.zegPct)}).</p>
+        <p class="sublabel">Distritos, corte 09:22 h</p>
+        <p>Más zegarrista <b>${top.name}</b> (${pct(top.zegPct)}); menos <b>${low.name}</b> (${pct(low.zegPct)}).</p>
       </div>`;
   }
 
@@ -347,7 +348,8 @@
         </button>
       </li>`;
     }).join('');
-    el.rankNote.textContent = `${m.name} por provincia · de mayor a menor`;
+    el.rankNote.textContent = `${m.name} por provincia, de mayor a menor`;
+    if (el.rankVal) el.rankVal.textContent = m.name;
   }
 
   /* ---------- Tabla ---------- */
@@ -370,7 +372,7 @@
 
   function renderTable() {
     const list = visibleDistricts();
-    el.dcount.textContent = `${list.length} de ${districts.length} distritos · corte 09:22 h`;
+    el.dcount.textContent = `${list.length} de ${districts.length} distritos, corte 09:22 h`;
     el.dempty.hidden = list.length > 0;
     if (el.dsearch.value !== (state.d.searchRaw || '')) el.dsearch.value = state.d.searchRaw || '';
     el.dfilter.value = state.d.filter;
@@ -388,7 +390,7 @@
     const t = list.reduce((a, d) => ({ z: a.z + d.zegVotes, h: a.h + d.huiVotes }), { z: 0, h: 0 });
     const total = t.z + t.h;
     el.dfoot.innerHTML = total ? `<tr>
-      <td>Subtotal · ${list.length}</td>
+      <td>Subtotal, ${list.length}</td>
       <td class="c-zeg">${dec((t.z / total) * 100, 1)} %</td>
       <td class="c-hui">${dec((t.h / total) * 100, 1)} %</td>
       <td>${signedVotes(t.z - t.h)}</td>
@@ -433,7 +435,7 @@
     const sel = selectedRow();
     el.mapChip.hidden = !sel;
     if (sel) el.mapChip.textContent = sel.name;
-    el.mapNote.textContent = sel ? `${sel.name} · ${m.label}` : m.note;
+    el.mapNote.textContent = sel ? `${sel.name}: ${m.label.toLowerCase()}` : m.note;
 
     const [lo, hi] = m.domain;
     el.scale.style.background = 'linear-gradient(90deg,' +
@@ -455,9 +457,18 @@
     const tiny = rect.width < 330;
     const namePx = tiny ? 10.5 : narrow ? 10 : 13;
     const valPx = narrow ? 10.5 : 14;
-    const nudge = narrow
-      ? { Condesuyos: [-26, -14], Castilla: [-14, 10], 'La Unión': [0, -8], Caylloma: [-2, -22], Arequipa: [4, -4], Caravelí: [-1, 1], Islay: [13, 0] }
-      : { Condesuyos: [-9, -26], Castilla: [10, 26] };
+    // Desplazamientos en píxeles de pantalla para que los rótulos no se crucen
+    // sobre las provincias pequeñas del norte y del centro.
+    const nudge = {
+      'La Unión': [0, -20],
+      Condesuyos: [-24, 8],
+      Castilla: [18, 18],
+      Caylloma: [8, -8],
+      Arequipa: [10, 2],
+      'Camaná': [-8, 14],
+      Islay: [16, 0],
+      Caravelí: [-1, 1]
+    };
 
     $$('.map-val', el.svg).forEach((t) => { t.style.display = tiny ? 'none' : ''; });
     $$('.map-label', el.svg).forEach((t) => {
@@ -571,7 +582,7 @@
 
   function noteText() {
     const m = METRICS[state.metric];
-    return state.selected === 'all' ? m.note : `${state.selected} · ${m.label}`;
+    return state.selected === 'all' ? m.note : `${state.selected}: ${m.label.toLowerCase()}`;
   }
 
   async function build3D() {
@@ -666,7 +677,8 @@
       const projectedH = 515 * Math.cos(cam.phi) + 92 * Math.sin(cam.phi) + 18;
       const dV = projectedH / (2 * half);
       const dH = 810 / (2 * half * camera.aspect);
-      cam.base = Math.max(dV, dH) * 1.1;
+      cam.base = Math.max(dV, dH);
+      labels.forEach((l) => { delete l.el.dataset.w; });
       if (!cam.touched) cam.radius = cam.base;
       place();
     }
@@ -733,7 +745,7 @@
         const r = byName.get(name);
         const rect = box.getBoundingClientRect();
         const m = METRICS[state.metric];
-        el.tip3d.innerHTML = `<b>${r.name}</b> · ${m.full(m.value(r))}`;
+        el.tip3d.innerHTML = `<b>${r.name}</b>: ${m.full(m.value(r))}`;
         el.tip3d.style.left = (e.clientX - rect.left) + 'px';
         el.tip3d.style.top = (e.clientY - rect.top) + 'px';
         el.tip3d.hidden = false;
@@ -772,15 +784,27 @@
 
     let running = false, raf = 0, lastT = 0;
 
+    // Separación fina de los rótulos 3D; el anticolisión oculta el resto.
+    const LABEL_3D = {
+      'La Unión': [-54, -10],
+      Condesuyos: [-30, 8],
+      Castilla: [14, 10],
+      Caylloma: [10, -2],
+      Arequipa: [8, 0],
+      'Camaná': [-8, 4],
+      Islay: [8, 0]
+    };
+
     function drawLabels() {
       const w = box.clientWidth, h = box.clientHeight;
       const items = labels.map((l) => {
         l.anchor.getWorldPosition(world);
         const v = world.clone().project(camera);
+        const nudge = LABEL_3D[l.mesh.userData.name] || [0, 0];
         return {
           l,
-          x: (v.x * .5 + .5) * w,
-          y: (-v.y * .5 + .5) * h,
+          x: (v.x * .5 + .5) * w + nudge[0],
+          y: (-v.y * .5 + .5) * h + nudge[1],
           z: v.z,
           priority: (l.mesh.userData.name === selectedName ? 2 : l.mesh.userData.name === hoveredName ? 1 : 0) * 1e9 + l.votes
         };
@@ -789,8 +813,8 @@
       const placed = [];
       items.forEach((it) => {
         const el2 = it.l.el;
-        if (!el2.dataset.w) el2.dataset.w = el2.getBoundingClientRect().width || 62;
-        const bw = +el2.dataset.w, bh = 15;
+        if (!el2.dataset.w) el2.dataset.w = Math.ceil(el2.getBoundingClientRect().width) || 62;
+        const bw = +el2.dataset.w, bh = 22;
         let show = it.z < 1 && it.x > -bw && it.x < w + bw && it.y > -6 && it.y < h + 10;
         if (show) {
           const boxRect = [it.x - bw / 2 - 1, it.y - bh - 1, it.x + bw / 2 + 1, it.y + 1];
@@ -841,6 +865,9 @@
     }
 
     fit();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => labels.forEach((l) => { delete l.el.dataset.w; }));
+    }
     // Hook de depuración: permite inspeccionar la escena desde la consola.
     window.__map3d = { THREE, scene, camera, meshes, labels, renderer, cam, place };
     if (!reduced) { cam.theta = intro.from; cam.radius = cam.base * 1.12; place(); }
@@ -902,7 +929,7 @@
     view = next;
     $$('button[data-view]', el.viewSeg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === next)));
     el.plate.classList.toggle('is-3d', next === '3d');
-    el.mapHint.textContent = next === '3d' ? 'Arrastra para girar · rueda para acercar · doble clic reinicia' : '';
+    el.mapHint.textContent = next === '3d' ? 'Arrastra para girar; rueda para acercar; doble clic reinicia' : '';
     el.mapNote.textContent = noteText();
     if (next === '3d') {
       ensure3D().then((api) => { if (api) api.start(); });

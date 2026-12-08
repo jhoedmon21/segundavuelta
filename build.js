@@ -26,7 +26,9 @@ execFileSync('npx', ['tailwindcss', '-i', 'tailwind.input.css', '-o', 'tailwind.
 
 // 3) Incrusta fuente + CSS compilado en el HTML final.
 const css = read('tailwind.compiled.css');
-const out = shell.replace(PLACEHOLDER, () => `${font}\n${css}`);
+// La CSS compilada abre con el sello de Hallmark; la fuente va después para que
+// el sello siga siendo la primera línea del CSS embebido.
+const out = shell.replace(PLACEHOLDER, () => `${css}\n${font}`);
 fs.writeFileSync('index.html', out);
 
 const kb = (n) => (n / 1024).toFixed(1) + ' kB';

@@ -2,7 +2,6 @@
 // Extraído del tablero original; no editar a mano la geometría.
 
 const DATA = {
-  cut: "99,17 % de actas contabilizadas (4 159 de 4 194) · ONPE 05:12 h, 7 dic 2026",
   provinces: [
     { name: "Arequipa",  zegVotes: 459173, huiVotes: 209018, actas: 99.88 },
     { name: "Caylloma",  zegVotes: 35321,  huiVotes: 16514,  actas: 98.32 },
