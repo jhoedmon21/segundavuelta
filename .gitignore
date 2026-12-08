@@ -19,3 +19,4 @@ strip-dark.js
 skills-lock.json
 
 .vercel
+.env*
