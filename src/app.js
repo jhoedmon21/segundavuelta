@@ -245,9 +245,6 @@
           <p class="hero ${cls === 'hui' ? 'hero--hui' : ''}">${pct(value)}</p>
           <p class="votes">${num(votes)} votos</p>
         </div>`;
-      const second = biggestHuisa
-        ? `Huisa ganó <b>${huisaDistricts.length}</b> distritos; el de más votos fue <b>${biggestHuisa.name}</b> (${num(biggestHuisa.total)} votos válidos).`
-        : '';
       const origin = [...rows]
         .sort((a, b) => b.zegVotes - a.zegVotes)
         .map((r, i, all) => ({ name: r.name, share: (r.zegVotes / region.zeg) * 100, i, n: all.length }));
@@ -283,12 +280,11 @@
           <p>Los 5 distritos mayores reúnen <b>${pct(top5Share)}</b> de los votos válidos; sin ellos Zegarra quedaría en
           <b>${pct(restPct)}</b>. El electorado equivale a <b>${dec(effectiveDistricts, 1)}</b> distritos del mismo tamaño.</p>
         </div>
-        <ul class="insights">
-          <li>Se impuso en <b>${wonProvinces}</b> de ${rows.length} provincias: mejor resultado en
-            <b>${bestProv.name}</b> (${pct(bestProv.zegPct)}) y el más ajustado en
-            <b>${tightProv.name}</b> (${pct(tightProv.zegPct)}), a ${dec(Math.abs(tightProv.marginPts), 1)} pts del empate.</li>
-          ${second ? `<li>${second}</li>` : ''}
-        </ul>`;
+        <div class="result-facts">
+          <p><span class="fact-k">Mejor provincia</span><span class="fact-v"><b>${bestProv.name}</b> ${pct(bestProv.zegPct)}</span></p>
+          <p><span class="fact-k">Más ajustada</span><span class="fact-v"><b>${tightProv.name}</b> ${pct(tightProv.zegPct)}</span></p>
+          ${biggestHuisa ? `<p><span class="fact-k">Huisa · mayor distrito</span><span class="fact-v"><b>${biggestHuisa.name}</b> ${num(biggestHuisa.total)}</span></p>` : ''}
+        </div>`;
       return;
     }
 
