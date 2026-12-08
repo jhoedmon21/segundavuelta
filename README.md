@@ -36,4 +36,6 @@ node serve.js 5173     # http://localhost:5173/index.html
 
 ## Despliegue
 
-Sitio estático: publicar la raíz del repositorio (sin comando de build). Vercel detecta `index.html` automáticamente.
+Sitio estático ya compilado: se publica la raíz del repositorio (`index.html` + `three.module.min.js`), sin comando de build.
+
+Producción: https://segundavuelta-alpha.vercel.app

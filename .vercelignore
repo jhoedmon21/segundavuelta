@@ -3,7 +3,6 @@ src/
 *.png
 *.log
 .chrome-*/
-.vercel/
 .agents/
 .claude/
 build.js
