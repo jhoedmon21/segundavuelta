@@ -617,12 +617,12 @@ video {
   --muted: #647081;
   --line: #D2DBE7;
   --line-2: #E7ECF3;
-  --zeg: #0B6A60;
-  --zeg-ink: #075048;
-  --zeg-soft: #E1F1ED;
-  --hui: #C0451A;
-  --hui-ink: #93350F;
-  --hui-soft: #FBEBE3;
+  --zeg: #E61919;
+  --zeg-ink: #B01717;
+  --zeg-soft: #FDECEB;
+  --hui: #2E4E78;
+  --hui-ink: #223B5C;
+  --hui-soft: #EDF2F9;
   --r: 11px;
   --gap: 12px;
   --shadow: 0 1px 2px rgba(11, 21, 36, .07), 0 1px 1px rgba(11, 21, 36, .03);
@@ -710,6 +710,7 @@ a {
 
 .topbar {
   background: linear-gradient(100deg, #08111E 0%, #0D1A2C 55%, #13253C 100%);
+  border-bottom: 2px solid var(--zeg);
   color: #fff;
   flex: 0 0 auto;
 }
@@ -909,7 +910,7 @@ a {
 
 .slicer select:focus-visible {
   border-color: var(--zeg);
-  outline: 2px solid rgba(14, 114, 104, .22);
+  outline: 2px solid rgba(230, 25, 25, .2);
   outline-offset: 0;
 }
 
@@ -993,7 +994,7 @@ a {
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, var(--zeg), #63B6AB);
+  background: linear-gradient(180deg, var(--zeg), #F0827A);
 }
 
 .k-label {
@@ -1269,7 +1270,7 @@ a {
 }
 
 .lbl3d.is-hover {
-  box-shadow: 0 0 0 1.5px rgba(14, 114, 104, .65), 0 1px 2px rgba(11, 21, 36, .07);
+  box-shadow: 0 0 0 1.5px rgba(230, 25, 25, .55), 0 1px 2px rgba(11, 21, 36, .07);
 }
 
 .lbl3d.is-selected {
@@ -1282,7 +1283,7 @@ a {
 }
 
 .lbl3d.is-selected i {
-  color: #8FE3D6;
+  color: #FFC0BA;
 }
 
 .map3d-tip {
@@ -1733,13 +1734,13 @@ a {
 .prov-delta {
   font-size: 10px;
   font-weight: 750;
-  color: var(--zeg);
+  color: var(--zeg-ink);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .prov-delta.down {
-  color: var(--hui);
+  color: var(--hui-ink);
 }
 
 .kv-grid {
@@ -1849,7 +1850,7 @@ a {
 }
 
 .rank-row.is-selected {
-  background: #EAF4F1;
+  background: #FDEDEC;
 }
 
 .rank-row.is-selected::before {
@@ -1998,7 +1999,7 @@ a {
 
 .field select:focus-visible, .search:focus-visible {
   border-color: var(--zeg);
-  outline: 2px solid rgba(14, 114, 104, .2);
+  outline: 2px solid rgba(230, 25, 25, .18);
   outline-offset: 0;
 }
 
@@ -2073,7 +2074,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .t-dist tbody tr.is-selected {
-  background: #EAF5F2;
+  background: #FDEEED;
   box-shadow: inset 2px 0 0 var(--zeg);
 }
 
@@ -2188,7 +2189,7 @@ input[type="search"]::-webkit-search-cancel-button {
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--zeg);
+  color: var(--zeg-ink);
   margin-bottom: 3px;
 }
 
@@ -2466,7 +2467,8 @@ input[type="search"]::-webkit-search-cancel-button {
   .filterbar-inner {
     flex-wrap: wrap;
     gap: 5px;
-    padding: 7px 0;
+    padding-top: 7px;
+    padding-bottom: 7px;
   }
 
   .slicer {
@@ -2913,6 +2915,7 @@ input[type="search"]::-webkit-search-cancel-button {
         <li><strong>Cifras por provincia:</strong> Pancarta.pe, nota «Alfredo Zegarra gana elecciones en Arequipa», con datos de la ONPE al corte de las 05:12 h del 7/12/2026 (99,17 % de actas, 4 159 de 4 194). <a href="https://www.pancarta.pe/noticias-arequipa/flash-electoral-alfredo-zegarra-arrasa-boca-de-urna-arequipa-2026/">Ver fuente</a>.</li>
         <li><strong>Cifras por distrito:</strong> tablero interactivo de Pancarta con datos de la ONPE al corte de las 09:22 h (99,88 % de actas, 4 189 de 4 194). Es un corte posterior al provincial, así que ambas tablas no suman exactamente lo mismo.</li>
         <li><strong>Coherencia:</strong> los totales regionales coinciden con la suma de las ocho provincias (556 487 y 268 668 votos válidos).</li>
+        <li><strong>Colores:</strong> el rojo de Fuerza Arequipeña (#E61919) identifica a Zegarra. Como Ahora Nación también declara rojo y blanco, Huisa se muestra en azul acero para que el duelo se lea sin ambigüedad.</li>
         <li><strong>Distritos pequeños:</strong> los porcentajes se calculan sobre votos válidos de cada distrito. Con menos de 150 votos el porcentaje es volátil: pocos votos mueven varios puntos.</li>
         <li><strong>Límites:</strong> son recuentos intermedios, no proyecciones; el resultado final lo proclama el Jurado Electoral Especial. El portal de la ONPE bloquea la descarga automatizada, así que las cifras provienen de las fuentes citadas.</li>
       </ul>
@@ -3160,7 +3163,7 @@ const MAP_PATHS = [{"name":"Arequipa","d":"M681.5,425.4L675.5,423.4L669.6,410.9L
       note: 'Altura y color según el % de Zegarra',
       domain: dom.pct,
       value: (r) => r.zegPct,
-      color: (v) => ramp(v, dom.pct, '#B4E1D6', '#064A42'),
+      color: (v) => ramp(v, dom.pct, '#F8DCD7', '#8B0F0F'),
       full: (v) => dec(v, 2) + NBSP + '%',
       short: (v) => dec(v, 1) + NBSP + '%',
       rank: (v) => dec(v, 1) + '<span class="u">%</span>',
@@ -3174,7 +3177,7 @@ const MAP_PATHS = [{"name":"Arequipa","d":"M681.5,425.4L675.5,423.4L669.6,410.9L
       note: 'Altura y color según la ventaja en puntos',
       domain: dom.margin,
       value: (r) => r.marginPts,
-      color: (v) => ramp(v, dom.margin, '#CBD5EE', '#2A3777'),
+      color: (v) => ramp(v, dom.margin, '#F3E5CC', '#845614'),
       full: (v) => signed(v, 2) + ' pts',
       short: (v) => signed(v, 1),
       rank: (v) => signed(v, 1) + '<span class="u">pts</span>',
@@ -3188,7 +3191,7 @@ const MAP_PATHS = [{"name":"Arequipa","d":"M681.5,425.4L675.5,423.4L669.6,410.9L
       note: 'Volumen y altura según los votos válidos',
       domain: dom.votes,
       value: (r) => r.total,
-      color: (v) => ramp(v, dom.votes, '#CFD9E6', '#31425A'),
+      color: (v) => ramp(v, dom.votes, '#DDE4EC', '#3B4A5F'),
       full: (v) => num(v) + ' votos',
       short: (v) => compact(v),
       rank: (v) => num(v) + '<span class="u">votos</span>',
@@ -3307,7 +3310,7 @@ const MAP_PATHS = [{"name":"Arequipa","d":"M681.5,425.4L675.5,423.4L669.6,410.9L
         .sort((a, b) => b.zegVotes - a.zegVotes)
         .map((r, i, all) => ({ name: r.name, share: (r.zegVotes / region.zeg) * 100, i, n: all.length }));
       const originBar = origin.map((o) =>
-        `<span style="width:${o.share}%;background:${ramp(o.i, [0, o.n - 1], '#0A5A52', '#B4DCD4')}" title="${o.name}: ${pct(o.share)}"></span>`
+        `<span style="width:${o.share}%;background:${ramp(o.i, [0, o.n - 1], '#A11414', '#F5CEC9')}" title="${o.name}: ${pct(o.share)}"></span>`
       ).join('');
       el.resultBody.innerHTML = `
         <div class="duel">
@@ -3674,7 +3677,7 @@ const MAP_PATHS = [{"name":"Arequipa","d":"M681.5,425.4L675.5,423.4L669.6,410.9L
         color: color.clone(),
         liftTarget: 0,
         glowTarget: 0,
-        emissive: new THREE.Color(0x1C6D64)
+        emissive: new THREE.Color(0xA31616)
       };
       const line = new THREE.LineLoop(
         new THREE.BufferGeometry().setFromPoints(s.pts.map(([x, y]) => new THREE.Vector3(x - cx, -(y - cy), 1.002))),
@@ -3740,7 +3743,7 @@ const MAP_PATHS = [{"name":"Arequipa","d":"M681.5,425.4L675.5,423.4L669.6,410.9L
         const hov = mesh.userData.name === hoveredName;
         mesh.userData.liftTarget = sel ? 8 : hov ? 3.5 : 0;
         mesh.userData.glowTarget = sel ? .8 : hov ? .45 : 0;
-        mesh.userData.emissive.set(sel ? 0x1C6D64 : 0x7FC9BF);
+        mesh.userData.emissive.set(sel ? 0xA31616 : 0xE8918B);
       });
       labels.forEach((l) => {
         l.el.classList.toggle('is-selected', l.mesh.userData.name === selectedName);

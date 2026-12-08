@@ -6,6 +6,7 @@ Tablero interactivo de la **segunda vuelta regional de Arequipa 2026** (ONPE), c
 - Filtrado cruzado: provincia, ranking, ficha, KPIs y tabla de distritos responden entre sí.
 - 109 distritos con búsqueda, filtros, orden y exportación CSV.
 - Una sola hoja en escritorio, sin scroll de página; se apila en tableta y móvil.
+- Paleta: rojo de Fuerza Arequipeña (`#E61919`) para Zegarra y azul acero para Huisa; ambos partidos declaran rojo y blanco, así que el azul mantiene legible el duelo.
 
 ## Datos
 

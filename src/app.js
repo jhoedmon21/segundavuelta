@@ -105,7 +105,7 @@
       note: 'Altura y color según el % de Zegarra',
       domain: dom.pct,
       value: (r) => r.zegPct,
-      color: (v) => ramp(v, dom.pct, '#B4E1D6', '#064A42'),
+      color: (v) => ramp(v, dom.pct, '#F8DCD7', '#8B0F0F'),
       full: (v) => dec(v, 2) + NBSP + '%',
       short: (v) => dec(v, 1) + NBSP + '%',
       rank: (v) => dec(v, 1) + '<span class="u">%</span>',
@@ -119,7 +119,7 @@
       note: 'Altura y color según la ventaja en puntos',
       domain: dom.margin,
       value: (r) => r.marginPts,
-      color: (v) => ramp(v, dom.margin, '#CBD5EE', '#2A3777'),
+      color: (v) => ramp(v, dom.margin, '#F3E5CC', '#845614'),
       full: (v) => signed(v, 2) + ' pts',
       short: (v) => signed(v, 1),
       rank: (v) => signed(v, 1) + '<span class="u">pts</span>',
@@ -133,7 +133,7 @@
       note: 'Volumen y altura según los votos válidos',
       domain: dom.votes,
       value: (r) => r.total,
-      color: (v) => ramp(v, dom.votes, '#CFD9E6', '#31425A'),
+      color: (v) => ramp(v, dom.votes, '#DDE4EC', '#3B4A5F'),
       full: (v) => num(v) + ' votos',
       short: (v) => compact(v),
       rank: (v) => num(v) + '<span class="u">votos</span>',
@@ -252,7 +252,7 @@
         .sort((a, b) => b.zegVotes - a.zegVotes)
         .map((r, i, all) => ({ name: r.name, share: (r.zegVotes / region.zeg) * 100, i, n: all.length }));
       const originBar = origin.map((o) =>
-        `<span style="width:${o.share}%;background:${ramp(o.i, [0, o.n - 1], '#0A5A52', '#B4DCD4')}" title="${o.name}: ${pct(o.share)}"></span>`
+        `<span style="width:${o.share}%;background:${ramp(o.i, [0, o.n - 1], '#A11414', '#F5CEC9')}" title="${o.name}: ${pct(o.share)}"></span>`
       ).join('');
       el.resultBody.innerHTML = `
         <div class="duel">
@@ -619,7 +619,7 @@
         color: color.clone(),
         liftTarget: 0,
         glowTarget: 0,
-        emissive: new THREE.Color(0x1C6D64)
+        emissive: new THREE.Color(0xA31616)
       };
       const line = new THREE.LineLoop(
         new THREE.BufferGeometry().setFromPoints(s.pts.map(([x, y]) => new THREE.Vector3(x - cx, -(y - cy), 1.002))),
@@ -685,7 +685,7 @@
         const hov = mesh.userData.name === hoveredName;
         mesh.userData.liftTarget = sel ? 8 : hov ? 3.5 : 0;
         mesh.userData.glowTarget = sel ? .8 : hov ? .45 : 0;
-        mesh.userData.emissive.set(sel ? 0x1C6D64 : 0x7FC9BF);
+        mesh.userData.emissive.set(sel ? 0xA31616 : 0xE8918B);
       });
       labels.forEach((l) => {
         l.el.classList.toggle('is-selected', l.mesh.userData.name === selectedName);
